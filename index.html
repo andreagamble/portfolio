@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Andrea Gamble — Portfolio</title>
+    <meta name="description" content="A modern portfolio with a word-search aesthetic." />
+
+    <!-- FONTS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+
+</head>
+
+<body class="home-mode">
+    <!-- BACKGROUND -->
+    <div class="bg-letters" aria-hidden="true">
+        <div class="letters-grid" id="letters"></div>
+    </div>
+
+    <header>
+        <nav class="nav">
+            <div class="nav-left">
+                <a class="pill" href="#home" data-nav="home">HOME</a>
+                <a class="pill" href="#projects" data-nav="projects">PROJECTS</a>
+            </div>
+            <button class="theme" id="themeToggle" aria-label="Go to Word Search">☾</button>
+        </nav>
+    </header>
+
+    <main id="home">
+        <div class="wrap">
+
+            <!-- HERO -->
+            <div class="hero">
+                <div class="name">
+                    <h1>Andrea <span class="break">Gamble</span></h1>
+
+                    <div class="strips">
+                        <div class="strip SE"><span>SOFTWARE ENGINEER</span></div>
+
+                        <div class="strip ERAU">
+                            <span>EDUCATION: EMBRY-RIDDLE</span>
+                            <span>AERONAUTICAL UNIVERSITY</span>
+                        </div>
+
+                        <div class="strip major">
+                            <span>MAJOR: BACHELOR’S DEGREE IN</span>
+                            <span>SOFTWARE ENGINEERING</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE IMAGE -->
+                <img class="photo" src="assets/img/andrea_gamble.png" alt="Andrea Gamble portrait" />
+            </div>
+
+            <!-- HOME: FEATURED PROJECTS -->
+            <section id="overview" aria-label="Featured projects overview">
+                <h2>Featured Projects</h2>
+                <div class="overview-grid">
+                    <a class="overview-card" href="#projects" data-scroll="#proj-agv-hsd">
+                        <img src="assets/img/erau_logo.svg" alt="ERAU logo" />
+                        <div>
+                            <h3>AGV–HSD</h3>
+                            <p>Raspberry Pi-based autonomous vehicle that fuses sensor data to detect and locate
+                                survivors in real time.</p>
+                        </div>
+                    </a>
+
+                    <a class="overview-card" href="#projects" data-scroll="#proj-weather-db">
+                        <img src="assets/img/erau_logo.svg" alt="ERAU logo" />
+                        <div>
+                            <h3>UAS Weather DB</h3>
+                            <p>SQL Database with Python interface for managing UAS missions in relation to weather
+                                conditions.</p>
+                        </div>
+                    </a>
+
+                    <a class="overview-card" href="#projects" data-scroll="#proj-election">
+                        <img src="assets/img/erau_logo.svg" alt="ERAU logo" />
+                        <div>
+                            <h3>Election Simulation</h3>
+                            <p>Electronic voting system to demonstrate secure voting workflow and data structure
+                                applications.</p>
+                        </div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- PROJECTS SECTION -->
+            <section id="projects" aria-label="Projects">
+                <div class="projects-banner"></div>
+                <h2>Projects</h2>
+
+                <div class="projects-shell">
+                    <nav class="projects-nav" aria-label="Project list">
+                        <a href="#proj-agv-hsd" data-proj="#proj-agv-hsd" class="active">AGV–HSD</a>
+                        <a href="#proj-weather-db" data-proj="#proj-weather-db">UAS Weather DB</a>
+                        <a href="#proj-election" data-proj="#proj-election">Electronic Election</a>
+                        <a href="#proj-bed2bed" data-proj="#proj-bed2bed">Bed2Bed</a>
+                        <a href="#proj-ezbrew" data-proj="#proj-ezbrew">EZ Brewer</a>
+                        <a href="#proj-airport" data-proj="#proj-airport">Airport Runs</a>
+                        <a href="#proj-nasa" data-proj="#proj-nasa">NASA Develop</a>
+                        <a href="#proj-greenhouse" data-proj="#proj-greenhouse">Greenhouse Simulation</a>
+                    </nav>
+
+                    <div class="projects-panel">
+                        <div class="projects-vertical">
+
+                            <!-- Project 1 -->
+                            <section class="project-section active" id="proj-agv-hsd">
+                                <div class="proj-head">
+                                    <h3>Autonomous Ground Vehicle for Human Survival and Detection (AGV-HSD)</h3>
+                                    <div class="proj-meta">Python · Raspberry Pi · Sockets · Tkinter</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/agv_poster.png" alt="AGV–HSD Poster" />
+                                        <img src="assets/img/agv_gui.png" alt="AGV–HSD dashboard and thermal feed" />
+                                        <img src="assets/img/agv_vehicle.jpg" alt="AGV–HSD Vehicle" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>In a 9-person team, the AGV-HSD project was developed as a search-and-rescue
+                                            focused system to demonstrate how embedded hardware, real-time software, and
+                                            networking can be combined to detect and locate survivors in disaster
+                                            scenarios. Built on a Raspberry Pi server–client architecture, the vehicle
+                                            integrates a suite of environmental and physiological sensors: a heartbeat
+                                            sensor, thermal camera, microphone, and GPS module. These sensors
+                                            continuously collect data in the field.</p>
+                                        <p>Sensor data is parsed on the Pi server and streamed via peer-to-peer sockets
+                                            to a ground-station client, where a custom Tkinter/ttkbootstrap GUI
+                                            dashboard provides real-time visualization and control. The interface
+                                            features dual live video feeds (regular and thermal camera), an audio
+                                            waveform display with pause/resume, dynamic maps with GPS overlays, and
+                                            event alerts for potential survivor detection.</p>
+                                        <p>To coordinate system operations, the design uses modular software tasks,
+                                            event handling, and synchronization mechanisms for reliable data flow. A
+                                            mechanical arm subsystem was also integrated to simulate autonomous response
+                                            or aid delivery capabilities.</p>
+                                        <p>The project highlights my ability to:</p>
+                                        <ul class="kpis">
+                                            <li>Develop multitasking embedded applications with inter-process
+                                                communication and real-time responsiveness.</li>
+                                            <li>Engineer P2P networking protocols for streaming heterogeneous sensor
+                                                data.</li>
+                                            <li>Design user-friendly GUIs that combine live telemetry, visual feeds, and
+                                                interactive controls.</li>
+                                            <li>Integrate hardware and software into a cohesive system for
+                                                mission-critical scenarios.</li>
+                                        </ul>
+                                        <p>Overall, AGV-HSD demonstrates a full stack of engineering skills—from
+                                            embedded systems and networking to interface design and applied AI
+                                            concepts—tailored to real-world applications in disaster response,
+                                            aerospace, and defense technology.</p>
+                                        <p class="links">
+                                            <a class="link"
+                                                href="https://github.com/mpberk1/Automated-Survival-Detection-Vehicle">GitHub</a>
+                                        </p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+
+                            <!-- Project 2 -->
+                            <section class="project-section" id="proj-weather-db">
+                                <div class="proj-head">
+                                    <h3>UAS Weather Flight Database</h3>
+                                    <div class="proj-meta">Python · SQL · MongoDB</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/uas_schema.png" alt="UAS Weather Schema" />
+                                        <img src="assets/img/uas_ex.png" alt="UAS Weather Interface" />
+                                        <img src="assets/img/uas_mongo.png" alt="UAS Weather MongoDB" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>The UAS Weather Flight Database project is a fully structured relational
+                                            database I designed to support unmanned aerial system (UAS) missions by
+                                            integrating weather conditions, mission data, and flight path adjustments
+                                            into a centralized system. Its goal is to enable pilots and mission planners
+                                            to quickly evaluate environmental factors and make informed decisions for
+                                            safer, more efficient flights.</p>
+                                        <p>Built in SQL/MariaDB, the database schema was carefully normalized to Third
+                                            Normal Form (3NF/BCNF) to eliminate redundancy and ensure data integrity. It
+                                            includes interconnected tables for weather reports, UAS missions, and flight
+                                            path adjustments, with foreign key constraints and triggers that enforce
+                                            cascading updates and validate mission-critical data (e.g., turbulence
+                                            thresholds, precipitation limits).</p>
+                                        <p>To make the system accessible, I developed a Python command-line interface
+                                            (CLI) that allows users to:</p>
+                                        <ul class="kpis">
+                                            <li>Search and filter weather data by date, location, and severity.</li>
+                                            <li>Log new missions and link them to existing weather records.</li>
+                                            <li>Add or remove flight path adjustments, with confirmation prompts and
+                                                error handling.</li>
+                                            <li>Generate summary reports and views that join mission data with weather
+                                                trends.</li>
+                                        </ul>
+                                        <p>By combining advanced SQL design with practical Python scripting, the UAS
+                                            Weather Flight Database highlights my strengths in data engineering,
+                                            software integration, and aviation-related decision support systems.</p>
+                                        <p class="links">
+                                            <a class="link"
+                                                href="https://github.com/andreagamble/uas-weather-database">GitHub</a>
+                                        </p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+
+                            <!-- Project 3 -->
+                            <section class="project-section" id="proj-election">
+                                <div class="proj-head">
+                                    <h3>Electronic Election Simulation</h3>
+                                    <div class="proj-meta">HTML · CSS · JavaScript</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/election_ex.png"
+                                            alt="Electronic Election Simulation Interface" />
+                                            <img src="assets/img/election_ex1.png"
+                                            alt="Electronic Election Simulation Interface" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>The Electronic Election Simulation is a Java-based project I developed to
+                                            model the process of a secure digital election, focusing on authentication,
+                                            ballot management, and result verification. Designed as both a learning tool
+                                            and proof-of-concept system, it demonstrates how data structures and
+                                            algorithms can be applied to simulate real-world electronic voting.</p>
+                                        <p>At its core, the system uses hash maps, queues, linked lists, and array lists
+                                            to handle voter authentication, ballot storage, and vote tallying. Graph
+                                            algorithms were implemented to analyze voter interaction flows and ensure
+                                            that election data remained consistent and verifiable throughout the
+                                            simulation.</p>
+                                        <p>Key features include:</p>
+                                        <ul class="kpis">
+                                            <li>Voter authentication to ensure ballots are cast only by registered
+                                                participants.</li>
+                                            <li>Ballot casting and storage using dynamic data structures for efficient
+                                                access.</li>
+                                            <li>Result calculation and verification with complexity analysis to validate
+                                                scalability.</li>
+                                            <li>Simulation reports showing interaction flow and system integrity under
+                                                test conditions.</li>
+                                        </ul>
+                                        <p>The Electronic Election Simulation not only reinforces my foundations in data
+                                            structures, algorithms, and software design, but also showcases how these
+                                            skills can be applied to real-world systems requiring security, accuracy,
+                                            and transparency.</p>
+                                        <p class="links">
+                                            <a class="link"
+                                                href="https://github.com/andreagamble/electronic-election-simulation">GitHub</a>
+                                        </p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+
+                            <!-- Project 4 -->
+                            <section class="project-section" id="proj-bed2bed">
+                                <div class="proj-head">
+                                    <h3>Bed2Bed</h3>
+                                    <div class="proj-meta">Java · HTML · Google API · JavaFX</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/b2b_login.png" alt="Bed2Bed Application Login" />
+                                        <img src="assets/img/b2b_trip.png" alt="Bed2Bed Trip Information Screen" />
+                                        <img src="assets/img/b2b_load.png" alt="Bed2Bed Loading Screen" />
+                                        <img src="assets/img/b2b_results.png" alt="Bed2Bed Results Page" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>The Bed2Bed project is a travel-planning application designed to unify multiple modes of transportation into a single, seamless platform for users. Instead of juggling several different apps, Bed2Bed consolidates transportation options and budget estimates so travelers can clearly understand their time, cost, and route tradeoffs in one place.</p>
+                                        <p>Developed using Java, HTML, JavaFX, the Google Maps API, and the Skyscanner API, the system integrates data from air, ground, and local transport providers to generate end-to-end trip plans. Users can search routes, compare options, and receive cost/time breakdowns in a clean and interactive interface.</p>
+                                        <p>Key highlights of the project:</p>
+                                        <ul class="kpis">
+                                            <li>API Integration – combined Google Maps and Skyscanner APIs for accurate travel data.</li>
+                                            <li>Cross-Platform Development – Java and JavaFX for desktop interactivity, HTML for flexibility.</li>
+                                            <li>Unified Budgeting & Estimates – automatically calculated total costs and time commitments for each trip.</li>
+                                            <li>User-Centered Design – simplified planning by reducing the need to switch between multiple apps.</li>
+                                        </ul>
+                                        <p>The Bed2Bed project highlights how thoughtful software design can enhance travel efficiency, accessibility, and user experience.</p>
+                                        <p class="links">
+                                            <a class="link" href="https://github.com/patrick4k/SE300_Bed2Bed">GitHub</a>
+                                        </p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+                            <!-- Project 5 -->
+                            <section class="project-section" id="proj-ezbrew">
+                                <div class="proj-head">
+                                    <h3>EZ Brew Analysis & Design</h3>
+                                    <div class="proj-meta">draw.io · Requirements Engineering</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/class_diagram.png" alt="EZ Brewer Class Diagram" />
+                                        <img src="assets/img/statechart.png" alt="EZ Brewer Statechart Diagram" />
+                                        <img src="assets/img/collaboration.png" alt="EZ Brewer Collaboration Diagram" />
+                                        <img src="assets/img/subsystems.png" alt="EZ Brewer Subsystems Diagram" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>The EZ Brewer project was a software engineering analysis and design exercise where my team was tasked with developing the requirements and system models for a revolutionary smart coffee brewer. The system’s core feature was the ability to start the brewer remotely from a smartphone app (supporting both iOS and Android), while also supporting standard brewing functions and safety requirements.</p>
+                                        <p>Our role was to capture stakeholder needs and translate them into structured requirements, system models, and design diagrams that could guide full-scale development. Using UML and formal specification techniques, we created:</p>
+                                        <ul class="kpis">
+                                            <li>Requirements Specifications – functional and non-functional requirements defining remote brewing, app integration, safety shutoffs, and user interface features.</li>
+                                            <li>Statechart Diagrams – modeled system states such as Idle, Brewing, Heating, Ready, Error Handling.</li>
+                                            <li>Class Diagrams – captured object-oriented structure for brewer components (heater, water tank, sensors, app controller).</li>
+                                            <li>Subsystem Diagrams – separated hardware (brewer, sensors, WiFi module) from software (mobile app, control logic).</li>
+                                            <li>Collaboration & Sequence Diagrams – mapped interactions between the smartphone app, control unit, and physical brewer.</li>
+                                        </ul>
+                                        <p>The EZ Brewer project demonstrates my skills in requirements engineering, object-oriented design, and system modeling—all applied to the emerging field of smart devices and IoT appliances.</p>
+
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+                            <!-- Project 6 -->
+                            <section class="project-section" id="proj-airport">
+                                <div class="proj-head">
+                                    <h3>Airport Runs</h3>
+                                    <div class="proj-meta">Java</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/airport_runs.png" alt="AGV–HSD Poster" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>The Airport Runs project is a Java-based simulation game that challenges players to reach the airport on time and within budget while navigating real-world obstacles like traffic, fuel costs, and transportation choices. The goal is to teach resource management and decision-making under constraints in a fun, interactive format.</p>
+                                        <p>Players start with a fixed budget and are presented with branching scenarios: drive versus Uber, stop for gas versus risk running out, take a faster route with tolls versus a slower free road, and more. Each choice affects both time and money, and the player must balance these tradeoffs to succeed.</p>
+                                        <p>The system tracks decisions using conditional logic and state management, and at the end of each run, the program evaluates whether the player successfully arrived at the airport on time with enough budget remaining.</p>
+                                        <p>This project demonstrates my ability to:</p>
+                                        <ul class="kpis">
+                                            <li>Design interactive simulations that model real-world tradeoffs.</li>
+                                            <li>Implement branching logic and state tracking to handle multiple possible outcomes.</li>
+                                            <li>Build engaging, user-focused applications in Java that combine gameplay with problem-solving.</li>
+                                        </ul>
+                                        <p>.</p>
+                                        <p class="links">
+                                            <a class="link"
+                                                href="https://github.com/andreagamble/airport-runs">GitHub</a>
+                                        </p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+                            <!-- Project 7 -->
+                            <section class="project-section" id="proj-nasa">
+                                <div class="proj-head">
+                                    <h3>NASA Develop Project</h3>
+                                    <div class="proj-meta">GIS · Python · ArcGIS Pro</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/team.png" alt="NASA Team" />
+                                        <img src="assets/img/title_slide.png" alt="NASA Project Title Slide" />
+                                        <img src="assets/img/methods.png" alt="NASA Project Methodologies" />
+                                        <img src="assets/img/hot_spot.png" alt="NASA Project Heat Hot Spot Analysis" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>As a participant in the NASA DEVELOP National Program, I collaborated with an interdisciplinary team to apply remote sensing and geospatial analysis toward solving real-world environmental challenges for partner agencies. Our project focused on leveraging NASA Earth observation data (e.g., Landsat OLI/TIRS, MODIS, and other satellite products) to monitor vegetation health, analyze land-use change, and support science-based decision-making.</p>
+                                        <p>Using tools such as ArcGIS Pro, QGIS, and Python workflows, we processed, visualized, and integrated satellite imagery into decision-support products. This included developing vegetation indices, temporal land-use models, and custom geospatial datasets that helped stakeholders better understand environmental trends and potential management strategies.</p>
+                                        <p>Key highlights of the project:</p>
+                                        <ul class="kpis">
+                                            <li>Remote sensing data processing using Landsat OLI/TIRS for vegetation and thermal analysis.</li>
+                                            <li>Geospatial modeling to evaluate land-use and ecosystem changes.</li>
+                                            <li>Custom decision-support tools delivered to partner agencies for practical use.</li>
+                                            <li>Team-based research environment applying agile workflows and science communication practices.</li>
+                                        </ul>
+                                        <p>The project demonstrates how technology, data, and research can directly support climate resilience, ecosystem management, and public-sector decision-making.</p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+                            <!-- Project 8 -->
+                            <section class="project-section" id="proj-greenhouse">
+                                <div class="proj-head">
+                                    <h3>Greenhouse Simulation</h3>
+                                    <div class="proj-meta">C · VxWorks</div>
+                                </div>
+
+                                <div class="proj-body">
+                                    <div class="proj-media">
+                                        <img src="assets/img/task_table.png"
+                                            alt="Electronic Election Simulation Interface" />
+                                            <img src="assets/img/results.png"
+                                            alt="Electronic Election Simulation Interface" />
+                                    </div>
+
+                                    <div class="proj-text">
+                                        <p>The Greenhouse Simulator is a real-time embedded systems project I developed to model how temperature, humidity, and soil moisture can be automatically monitored and controlled within a greenhouse environment. Built on VxWorks RTOS and programmed in C, the simulator demonstrates how multitasking, inter-task communication, and synchronization techniques can be used to mimic the behavior of a real-world automated control system.</p>
+                                        <p>The system employs multiple concurrent tasks: sensor modules simulate environmental readings, control modules respond by adjusting fans, heaters, and irrigation, and a logging module records time-stamped events. These tasks coordinate using semaphores, message queues, shared memory, and watchdog timers to ensure accurate timing and reliable operation.</p>
+                                        <p>Key highlights of the project:</p>
+                                        <ul class="kpis">
+                                            <li>Multitasking system design with strict timing requirements.</li>
+                                            <li>Sensor simulation modules for temperature, humidity, and soil moisture.</li>
+                                            <li>Control algorithms for climate stability inside the greenhouse.</li>
+                                            <li>Event logging and watchdog handling to ensure safety and reliability.</li>
+                                        </ul>
+                                        <p>The Greenhouse Simulator highlights how embedded software techniques can be applied to environmental control systems—a key skillset for aerospace, IoT, and industrial automation domains.</p>
+                                        <p class="links">
+                                            <a class="link"
+                                                href="https://github.com/andreagamble/greenhouse-simulator">GitHub</a>
+                                        </p>
+                                    </div> <!-- /.proj-text -->
+                                </div> <!-- /.proj-body -->
+                            </section>
+                        </div> <!-- /.projects-vertical -->
+                    </div> <!-- /.projects-panel -->
+                </div> <!-- /.projects-shell -->
+            </section>
+
+            <!-- CONTACT -->
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>Email: <a href="abgamble00@gmail.com" class="link">abgamble00@gmail.com</a></p>
+                <p><a class="link" href="https://github.com/andreagamble" target="_blank" rel="noreferrer">GitHub</a> ·
+                    <a class="link" href="https://www.linkedin.com/in/andrea-gamble-979782220/" target="_blank"
+                        rel="noreferrer">LinkedIn</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+          <small>© <span id="year"></span> Andrea Gamble</small>
+        </div>
+      </footer>
+      
+
+    <script src="assets/js/app.js" defer></script>
+</body>
+
+</html>
